@@ -1,94 +1,14 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Panel · Azuquita</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Administración · Azuquita</title>
 <link rel="stylesheet" href="css/estilos.css">
-<style>main{max-width:640px;margin:auto;padding:1rem}details{background:#fff;border:1px solid var(--crema);border-radius:12px;padding:.6rem 1rem;margin:.5rem 0}summary{cursor:pointer;font-weight:700}input[type=checkbox]{display:inline;width:auto}.barra{position:sticky;bottom:0;background:var(--marfil);padding:.8rem 0;display:flex;gap:.4rem;flex-wrap:wrap}</style>
 </head>
-<body>
-<main>
-<h1>Panel de Azuquita</h1>
-<form id="login"><label>Clave de acceso<input type="password" id="clave" required></label><button class="btn">Entrar</button>
-<p class="nota">La clave se crea una sola vez en GitHub: Settings › Developer settings › Fine-grained tokens. Elige solo el repositorio azuquita-web y el permiso Contents: Read and write.</p></form>
-<div id="panel" hidden>
-<h2>Negocio</h2><div id="negocio"></div>
-<h2>Productos</h2><div id="lista"></div><datalist id="cats"></datalist>
-<h2>Promociones</h2><label>Una por línea: título | detalle | AAAA-MM-DD (opcional)<textarea id="promos" rows="4"></textarea></label>
-<div class="barra"><button class="btn sec" id="nuevo">+ Producto</button><button class="btn" id="guardar">Guardar</button><button class="btn sec" id="salir">Salir</button></div>
-</div>
-<p id="estado" role="status"></p>
-</main>
-<script src="js/menu.js"></script>
-<script>
-const API = "https://api.github.com/repos/cracki293/azuquita-web/contents/";
-const $ = s => document.querySelector(s);
-const el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
-let token = localStorage.getItem("azq-clave"), datos, sha;
-const decir = t => $("#estado").textContent = t;
-const gh = (ruta, o = {}) => fetch(API + ruta, { ...o, cache: "no-store", headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
-const b64 = buf => { let s = ""; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s); };
-async function subir(ruta, buf, previo) {
-  const r = await gh(ruta, { method: "PUT", body: JSON.stringify({ message: "Panel: " + ruta, content: b64(buf), sha: previo }) });
-  if (!r.ok) throw Error("No se pudo guardar (" + r.status + "). Revisa el permiso de la clave o vuelve a entrar.");
-  return r.json();
-}
-const semilla = () => ({ config: { whatsapp: "529997390387", telefono: "+52 999 739 0387", horario: "Martes a domingo, 4:00 a 10:00 p. m. Lunes cerrado." }, promos: PROMOS, productos: Object.entries(MENU).flatMap(([c, l]) => l.map(([n, p, m = ""]) => ({ c, n, p, r: m.includes("r"), x: m.includes("x") }))) });
-function campo(texto, obj, k, tipo = "text") {
-  const i = el("input", { type: tipo });
-  if (tipo === "checkbox") { i.checked = !!obj[k]; i.onchange = () => obj[k] = i.checked; }
-  else { i.value = obj[k] ?? ""; i.oninput = () => obj[k] = tipo === "number" ? Number(i.value) : i.value; }
-  return el("label", {}, texto + " ", i);
-}
-function tarjeta(p) {
-  const cat = campo("Categoría", p, "c"); cat.querySelector("input").setAttribute("list", "cats");
-  const foto = el("input", { type: "file", accept: "image/*" });
-  foto.onchange = async () => {
-    try {
-      decir("Subiendo foto…");
-      const img = await createImageBitmap(foto.files[0]), k = Math.min(1, 800 / Math.max(img.width, img.height));
-      const lienzo = el("canvas", { width: img.width * k, height: img.height * k });
-      lienzo.getContext("2d").drawImage(img, 0, 0, lienzo.width, lienzo.height);
-      const blob = await new Promise(ok => lienzo.toBlob(ok, "image/jpeg", .82));
-      const ruta = "img/" + Date.now() + ".jpg";
-      await subir(ruta, await blob.arrayBuffer());
-      p.f = ruta; decir("Foto lista. Pulsa Guardar.");
-    } catch (e) { decir(e.message); }
-  };
-  const d = el("details", {}, el("summary", { textContent: `${p.n || "Producto nuevo"} · $${p.p || 0} · ${p.c}` }),
-    campo("Nombre", p, "n"), campo("Precio", p, "p", "number"), cat, campo("Descripción", p, "d"),
-    campo("Agotado", p, "x", "checkbox"), campo("Precio de Rappi", p, "r", "checkbox"), el("label", {}, "Foto", foto));
-  d.append(el("button", { type: "button", className: "btn sec", textContent: "Eliminar", onclick() { if (confirm("¿Eliminar este producto?")) { datos.productos.splice(datos.productos.indexOf(p), 1); d.remove(); } } }));
-  return d;
-}
-async function entrar() {
-  decir("Cargando…");
-  const r = await gh("data/menu.json");
-  if (r.ok) { const j = await r.json(); sha = j.sha; datos = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, "")), c => c.charCodeAt(0)))); }
-  else if (r.status === 404) datos = semilla();
-  else return decir("Clave no válida (" + r.status + ").");
-  localStorage.setItem("azq-clave", token);
-  $("#login").hidden = true; $("#panel").hidden = false;
-  const c = datos.config;
-  $("#negocio").replaceChildren(campo("WhatsApp (52 + 10 dígitos)", c, "whatsapp"), campo("Teléfono", c, "telefono"), campo("Horario", c, "horario"));
-  $("#cats").replaceChildren(...[...new Set(datos.productos.map(p => p.c))].map(v => el("option", { value: v })));
-  $("#lista").replaceChildren(...datos.productos.map(tarjeta));
-  $("#promos").value = (datos.promos || []).map(p => [p.titulo, p.detalle, p.hasta].filter(Boolean).join(" | ")).join("\n");
-  decir("");
-}
-$("#login").onsubmit = e => { e.preventDefault(); token = $("#clave").value.trim(); entrar(); };
-$("#nuevo").onclick = () => { const p = { c: datos.productos[0]?.c || "Postres", n: "", p: 0 }; datos.productos.push(p); const t = tarjeta(p); t.open = true; $("#lista").prepend(t); t.scrollIntoView(); };
-$("#guardar").onclick = async () => {
-  datos.productos = datos.productos.filter(p => p.n.trim() && p.c.trim() && p.p >= 0);
-  datos.promos = $("#promos").value.split("\n").map(l => { const [titulo, detalle, hasta] = l.split("|").map(s => s.trim()); return { titulo, detalle, hasta }; }).filter(p => p.titulo);
-  try {
-    decir("Guardando…");
-    sha = (await subir("data/menu.json", new TextEncoder().encode(JSON.stringify(datos, null, 1)), sha)).content.sha;
-    decir("Guardado. La página se actualiza en 1 o 2 minutos.");
-  } catch (e) { decir(e.message); }
-};
-$("#salir").onclick = () => { localStorage.removeItem("azq-clave"); location.reload(); };
-if (token) entrar();
-</script>
-</body>
-</html>
+<body><main style="max-width:620px;margin:3rem auto;padding:1.2rem">
+<h1>Administración de Azuquita</h1>
+<p>El acceso administrativo está temporalmente deshabilitado mientras se instala el backend seguro.</p>
+<p>La versión anterior solicitaba un token de GitHub en el navegador. Ese método se retiró para evitar exponer credenciales.</p>
+<p>No introduzcas aquí contraseñas ni tokens de GitHub. El panel se habilitará cuando el backend de Cloudflare esté desplegado, con secretos configurados y pruebas completadas.</p>
+<a class="btn sec" href="./">Volver al sitio</a>
+</main></body></html>
