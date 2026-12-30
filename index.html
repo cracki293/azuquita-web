@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Azuquita Casa de Café · Mérida</title>
+<meta name="description" content="Café, mucho rosa y plantitas en Mérida, Yucatán. Consulta el menú y arma tu pedido.">
+<meta property="og:title" content="Azuquita Casa de Café">
+<meta property="og:description" content="Café, mucho rosa & plantitas. Mérida, Yucatán.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5BFCB">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<p class="aviso">Demostración: precios, horario y fotos por confirmar con el establecimiento.</p>
+<header>
+<a class="marca" href="#inicio">Azuquita <small>casa de café</small></a>
+<nav aria-label="Principal"><a href="#menu">Menú</a><a href="#visitanos">Visítanos</a></nav>
+</header>
+<main>
+<section id="inicio" class="hero">
+<div>
+<h1>Café, mucho rosa <em>&amp; plantitas</em></h1>
+<p>Cafetería y postres en Juan Pablo II, Mérida.</p>
+<div class="botones"><a class="btn" href="#menu">Explorar menú</a><button class="btn sec" data-abrir>Hacer pedido</button></div>
+<a class="liga" href="https://www.instagram.com/azuquitamx/" target="_blank" rel="noopener">@azuquitamx en Instagram</a>
+</div>
+<figure class="foto arco"><figcaption>Foto provisional · aquí irá una foto de Azuquita</figcaption></figure>
+</section>
+<section class="nosotros">
+<h2>Un rincón para quedarse</h2>
+<p>Café de especialidad, bebidas frías, postres y comida en un ambiente tranquilo, lleno de rosa y verde.</p>
+</section>
+<section id="promos" hidden><h2>Promociones</h2><div id="lista-promos" class="rejilla"></div></section>
+<section id="menu">
+<h2>El menú</h2>
+<p class="nota">Precios de referencia en pesos mexicanos, sujetos a confirmación. Los marcados «Rappi» vienen de la app de reparto y pueden ser distintos en el local.</p>
+<div id="filtros" class="filtros" role="group" aria-label="Categorías"></div>
+<div id="productos" class="rejilla"></div>
+</section>
+<section id="visitanos" class="visita">
+<div>
+<h2>Visítanos</h2>
+<address>Calle 22 #284, entre 5H y 5I, Fracc. Juan Pablo II, 97246 Mérida, Yucatán</address>
+<p><strong>Martes a domingo, 4:00 a 10:00 p. m.</strong><br>Lunes cerrado (horario por confirmar)</p>
+<p><a href="tel:+529992917308">999 291 7308</a><br><a href="mailto:azuquita.mx@gmail.com">azuquita.mx@gmail.com</a></p>
+<div class="botones"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Azuquita+Casa+de+Caf%C3%A9+Merida" target="_blank" rel="noopener">Cómo llegar</a></div>
+<p class="redes"><a href="https://wa.me/message/JBSZ54NOD5ORG1" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/azuquitamx/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/azuquitamx/" target="_blank" rel="noopener">Facebook</a><a href="https://www.rappi.com.mx/restaurantes/1306719463-azuquita-casa-de-cafe" target="_blank" rel="noopener">Rappi</a></p>
+</div>
+<iframe title="Mapa de Azuquita" loading="lazy" src="https://www.google.com/maps?q=Calle+22+284+Juan+Pablo+II+97246+Merida+Yucatan&output=embed"></iframe>
+</section>
+</main>
+<footer>Azuquita Casa de Café · Mérida, Yucatán</footer>
+<button id="flotante" class="btn flotante" data-abrir hidden></button>
+<dialog id="carrito" aria-labelledby="t-carrito">
+<div class="cab"><h2 id="t-carrito">Tu pedido</h2><button id="cerrar" aria-label="Cerrar">✕</button></div>
+<ul id="lineas"></ul>
+<p class="total">Total estimado <strong id="total">$0</strong></p>
+<form id="pedido">
+<label>Tu nombre<input name="nombre" required maxlength="60" autocomplete="name"></label>
+<label>Entrega<select name="entrega"><option>Recoger en el local</option><option>A domicilio (por confirmar)</option></select></label>
+<label id="dir" hidden>Dirección<input name="direccion" maxlength="160" autocomplete="street-address"></label>
+<label>Indicaciones<textarea name="notas" maxlength="300" rows="2"></textarea></label>
+<button class="btn">Enviar por WhatsApp</button>
+<p class="nota" id="legal">No es un pedido confirmado: el local revisa disponibilidad, envío y tiempo.</p>
+</form>
+</dialog>
+<script src="js/menu.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
