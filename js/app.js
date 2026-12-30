@@ -69,16 +69,15 @@ function iniciar() {
   const f = $("#pedido"), c = f.elements;
   document.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => $("#carrito").showModal());
   $("#cerrar").onclick = () => $("#carrito").close();
-  c.entrega.onchange = () => { const dom = c.entrega.selectedIndex === 1; $("#dir").hidden = !dom; c.direccion.required = dom; };
   f.onsubmit = e => {
     e.preventDefault();
     if (!Object.keys(carro).length) return;
     const msg = ["Hola Azuquita, quiero hacer este pedido:", `Nombre: ${c.nombre.value.trim()}`,
       ...Object.entries(carro).map(([id, q]) => `• ${q} × ${items[id].n} (${items[id].c}) = ${pesos(items[id].p * q)}`),
-      `Total estimado: ${pesos(total())} (sin envío)`, `Entrega: ${c.entrega.value}`,
-      c.direccion.required && `Dirección: ${c.direccion.value.trim()}`,
+      `Total estimado: ${pesos(total())} (recoger en el local; confirmar disponibilidad y total)` ,
       c.notas.value.trim() && `Indicaciones: ${c.notas.value.trim()}`, "Quedo en espera de confirmación."].filter(Boolean).join("\n");
-    location.href = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`;
+    if (!/^52\\d{10}$/.test(String(cfg.whatsapp || ""))) { alert("El WhatsApp de pedidos no está configurado correctamente. Contacta directamente al establecimiento."); return; }
+    window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   };
   const hoy = new Date().toLocaleDateString("en-CA");
   const promos = (datos.promos || []).filter(p => !p.hasta || p.hasta >= hoy);
