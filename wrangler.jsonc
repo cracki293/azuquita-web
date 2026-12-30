@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "azuquita-admin",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
