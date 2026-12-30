@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 const pesos = n => "$" + Number(n).toLocaleString("es-MX");
 const CONFIG = { whatsapp: "529997390387", telefono: "+52 999 739 0387", horario: "Martes a domingo, 4:00 a 10:00 p. m. Lunes cerrado." };
-const semilla = () => ({ config: CONFIG, promos: PROMOS, productos: Object.entries(MENU).flatMap(([c, l]) => l.map(([n, p, m = ""]) => ({ c, n, p, r: m.includes("r"), x: m.includes("x") }))) });
+const semilla = () => ({ config: { ...CONFIG, ...NEGOCIO }, promos: PROMOS, productos: Object.entries(MENU).flatMap(([c, l]) => l.map(([n, p, m = "", f = ""]) => ({ c, n, p, r: m.includes("r"), x: m.includes("x"), f }))) });
 document.head.append(el("link", { rel: "stylesheet", href: "css/animado.css" }));
 
 const COLORES = [["straw|fresa|cheese","#e8788f"],["mango","#f2a33a"],["oreo|brown|choco|ferrero|avellana","#5a3a2e"],["caramel|kakaw|chai|horchata","#c98f55"],["coco|vanil|leche|crema","#e6cfa5"],["infusi|kombucha|coca-cola","#a8455a"],["agua","#a9d3e0"]];
