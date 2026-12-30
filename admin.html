@@ -2,13 +2,48 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Administración · Azuquita</title>
-<link rel="stylesheet" href="css/estilos.css">
-</head>
-<body><main style="max-width:620px;margin:3rem auto;padding:1.2rem">
-<h1>Administración de Azuquita</h1>
-<p>El acceso administrativo está temporalmente deshabilitado mientras se instala el backend seguro.</p>
-<p>La versión anterior solicitaba un token de GitHub en el navegador. Ese método se retiró para evitar exponer credenciales.</p>
-<p>No introduzcas aquí contraseñas ni tokens de GitHub. El panel se habilitará cuando el backend de Cloudflare esté desplegado, con secretos configurados y pruebas completadas.</p>
-<a class="btn sec" href="./">Volver al sitio</a>
-</main></body></html>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Administración · Azuquita</title><link rel="stylesheet" href="css/estilos.css">
+<style>
+main{max-width:850px;margin:auto;padding:1rem}.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid var(--crema);border-radius:16px;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem}
+.producto{border:1px solid var(--crema);border-radius:12px;padding:.8rem;margin:.7rem 0}
+.barra{position:sticky;bottom:0;background:var(--marfil);padding:.8rem 0;display:flex;gap:.5rem;flex-wrap:wrap}
+button:disabled{opacity:.5}.estado{min-height:1.5rem}.peligro{background:#8b3030;color:white;border-color:#8b3030}
+</style></head>
+<body><main>
+<div class="top"><div><h1>Administración</h1><p class="nota">Panel privado de Azuquita</p></div><a href="./">Ver sitio</a></div>
+<section id="acceso" class="panel"><h2>Acceso</h2><form id="login"><label>Contraseña administrativa<input id="password" type="password" autocomplete="current-password" maxlength="256" required></label><button class="btn">Entrar</button></form></section>
+<div id="panel" hidden>
+<section class="panel"><div class="top"><h2>Datos del negocio</h2><button id="salir" class="btn sec" type="button">Cerrar sesión</button></div>
+<div class="grid"><label>WhatsApp (52 + 10 dígitos)<input id="whatsapp" maxlength="12"></label><label>Teléfono público<input id="telefono" maxlength="30"></label><label>Horario<input id="horario" maxlength="160"></label></div></section>
+<section class="panel"><div class="top"><h2>Productos</h2><button id="nuevo" class="btn sec" type="button">+ Producto</button></div><div id="productos"></div></section>
+<section class="panel"><h2>Promociones</h2><div id="promos"></div><button id="nueva-promo" class="btn sec" type="button">+ Promoción</button></section>
+<div class="barra"><button id="guardar" class="btn" type="button">Guardar cambios</button></div>
+</div><p id="estado" class="estado" role="status" aria-live="polite"></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...children)=>{const n=document.createElement(tag);Object.assign(n,props);n.append(...children);return n};
+let data=null,busy=false;
+const status=t=>$("#estado").textContent=t;
+async function api(path,options={}){const r=await fetch("/api/admin/"+path,{...options,credentials:"same-origin",headers:{"Content-Type":"application/json",...(options.headers||{})}});if(!r.ok){let m="Error "+r.status;try{m=(await r.json()).error||m}catch{}throw Error(m)}return r.status===204?null:r.json().catch(()=>null)}
+function field(label,value,onchange,type="text"){const i=el("input",{type,value:value??""});i.addEventListener("input",()=>onchange(type==="number"?Number(i.value):i.value));return el("label",{},label,i)}
+function render(){
+ $("#whatsapp").value=data.config.whatsapp||"";$("#telefono").value=data.config.telefono||"";$("#horario").value=data.config.horario||"";
+ $("#productos").replaceChildren(...data.productos.map((p,index)=>{
+  const wrap=el("div",{className:"producto"});
+  const grid=el("div",{className:"grid"});
+  grid.append(field("Nombre",p.n,v=>p.n=v),field("Categoría",p.c,v=>p.c=v),field("Precio",p.p,v=>p.p=v,"number"),field("Descripción",p.d||"",v=>p.d=v),field("Imagen (URL o ruta)",p.f||"",v=>p.f=v),field("Precio de Rappi",p.r?"Sí":"No",v=>p.r=v==="Sí"),field("Agotado",p.x?"Sí":"No",v=>p.x=v==="Sí"));
+  wrap.append(grid,el("button",{type:"button",className:"btn sec peligro",textContent:"Eliminar",onclick:()=>{data.productos.splice(index,1);render()}}));return wrap;
+ }));
+ $("#promos").replaceChildren(...data.promos.map((p,index)=>{const w=el("div",{className:"producto"});const g=el("div",{className:"grid"});g.append(field("Título",p.titulo,v=>p.titulo=v),field("Detalle",p.detalle||"",v=>p.detalle=v),field("Vigencia (AAAA-MM-DD)",p.hasta||"",v=>p.hasta=v));w.append(g,el("button",{type:"button",className:"btn sec peligro",textContent:"Eliminar",onclick:()=>{data.promos.splice(index,1);render()}}));return w}));
+}
+async function load(){status("Cargando catálogo…");data=await api("menu");if(!data||!Array.isArray(data.productos)||!data.config||!Array.isArray(data.promos))throw Error("El catálogo no tiene el formato esperado.");$("#acceso").hidden=true;$("#panel").hidden=false;render();status("Catálogo cargado.");}
+$("#login").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;busy=true;try{await api("login",{method:"POST",body:JSON.stringify({password:$("#password").value})});$("#password").value="";await load()}catch(err){status(err.message)}finally{busy=false}});
+$("#nuevo").onclick=()=>{data.productos.push({n:"",c:"Bebidas",p:0,d:"",f:"",r:false,x:false});render()};
+$("#nueva-promo").onclick=()=>{data.promos.push({titulo:"",detalle:"",hasta:""});render()};
+$("#guardar").onclick=async()=>{if(busy)return;busy=true;$("#guardar").disabled=true;try{data.config={...data.config,whatsapp:$("#whatsapp").value.trim(),telefono:$("#telefono").value.trim(),horario:$("#horario").value.trim()};if(!/^52\d{10}$/.test(data.config.whatsapp))throw Error("El WhatsApp debe tener 52 seguido de 10 dígitos.");if(data.productos.some(p=>!p.n.trim()||!p.c.trim()||!Number.isFinite(Number(p.p))||Number(p.p)<0))throw Error("Revisa nombre, categoría y precio de cada producto.");await api("menu",{method:"PUT",body:JSON.stringify(data)});status("Cambios guardados.")}catch(err){status(err.message)}finally{busy=false;$("#guardar").disabled=false}};
+$("#salir").onclick=async()=>{try{await api("logout",{method:"POST"})}catch{}location.reload()};
+</script></body></html>
