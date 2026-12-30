@@ -1,0 +1,360 @@
+{
+  "config": {
+    "whatsapp": "529997390387",
+    "telefono": "+52 999 291 7308",
+    "horario": "Martes a domingo, 4:00 a 10:00 p. m. Lunes cerrado."
+  },
+  "promos": [],
+  "productos": [
+    {
+      "c": "Café caliente",
+      "n": "Cappuccino",
+      "p": 109,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Café caliente",
+      "n": "Latte",
+      "p": 112,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Café caliente",
+      "n": "Vanilla Latte",
+      "p": 112,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Café caliente",
+      "n": "Kakaw Cappuccino",
+      "p": 112,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Iced Latte Horchata Yaxkukul",
+      "p": 90,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Iced Latte Strawberry",
+      "p": 88,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Iced Latte Caramel",
+      "p": 88,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Iced Latte Chai",
+      "p": 88,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Iced Latte Vanilla",
+      "p": 85,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Iced Latte",
+      "p": 80,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Kakaw on the Rocks",
+      "p": 88,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Strawberry Basil Iced Coffee",
+      "p": 75,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Iced Cappuccino",
+      "p": 70,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Iced Americano",
+      "p": 62,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Kimiya Kombucha",
+      "p": 72,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Horchata Yaxkukul 330 ml",
+      "p": 48,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Coca-Cola 355 ml",
+      "p": 45,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Coca-Cola Zero 235 ml",
+      "p": 30,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Bebidas frías",
+      "n": "Agua purificada 330 ml",
+      "p": 20,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Ferrero",
+      "p": 110,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Choco-brownie",
+      "p": 100,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Oreo",
+      "p": 96,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Horchata Yaxkukul con café",
+      "p": 94,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Crema de avellanas",
+      "p": 92,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Kakaw",
+      "p": 88,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Chai",
+      "p": 78,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Caramelo",
+      "p": 78,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Frappés",
+      "n": "Cappuccino",
+      "p": 75,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Smoothies",
+      "n": "Strawberry Colada",
+      "p": 90,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Smoothies",
+      "n": "Coco con leche",
+      "p": 85,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Smoothies",
+      "n": "Mango con chamoy",
+      "p": 85,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Tés e infusiones",
+      "n": "Infusión frutal (caliente o fría)",
+      "p": 78,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Pastas",
+      "n": "Fettuccine Bolognese",
+      "p": 224,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Pastas",
+      "n": "Fettuccine Choripotle",
+      "p": 208,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Pastas",
+      "n": "Fettuccine Four Cheese",
+      "p": 208,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Pastas",
+      "n": "Fettuccine House",
+      "p": 208,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Pastas",
+      "n": "Fettuccine Pesto Cream",
+      "p": 196,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Baguettes",
+      "n": "Choristorra",
+      "p": 263,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Baguettes",
+      "n": "Chili",
+      "p": 231,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Baguettes",
+      "n": "Jamón y queso",
+      "p": 207,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Postres",
+      "n": "Cheesecake Chocofresa",
+      "p": 86,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Postres",
+      "n": "Brownie",
+      "p": 53,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Extras",
+      "n": "Trozos de brownie",
+      "p": 25,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Extras",
+      "n": "Crema de avellanas",
+      "p": 20,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Extras",
+      "n": "Crema batida",
+      "p": 20,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Extras",
+      "n": "Shot de espresso",
+      "p": 20,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Extras",
+      "n": "Leche extra",
+      "p": 15,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Extras",
+      "n": "Leche vegetal",
+      "p": 15,
+      "r": false,
+      "x": false
+    },
+    {
+      "c": "Combos",
+      "n": "Combo 4 Bocados",
+      "p": 498,
+      "r": true,
+      "x": false
+    },
+    {
+      "c": "Combos",
+      "n": "Dúo Ajo-Pesto",
+      "p": 245,
+      "r": true,
+      "x": false
+    }
+  ]
+}
